@@ -1,261 +1,429 @@
 
-/* Tracker Container */
+/* =====================================
+   LEARNIX TRACKER PAGE
+===================================== */
+
 .tracker-container {
   flex: 1;
-  padding: 40px;
-  color: #1e293b;
-  background-color: #f8f9fa; /* Light neutral background */
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
+  padding: 35px 40px;
+  box-sizing: border-box;
+  color: #1e293b;
+  background-color: #f8f9fa;
   font-family: 'Segoe UI', sans-serif;
-  transition: background-color 0.5s ease;
+  overflow-x: hidden;
 }
+
+/* Page Heading */
 
 .tracker-container h1 {
   font-size: 2rem;
-  color: #3b82f6; /* Learnix Blue */
-  margin-bottom: 10px;
+  color: #3b82f6;
+  margin: 0 0 28px;
   text-align: center;
-  justify-content: center;
   display: flex;
   align-items: center;
+  justify-content: center;
   font-weight: 700;
-
 }
 
 .tracker-container p {
   color: #475569;
-  margin-bottom: 30px;
-  font-size: 1.1rem;
-}
-
-/* Language Buttons */
-.language-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.lang-btn {
-  padding: 15px 25px;
   font-size: 1rem;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.5s ease;
-  color: white;
-  background: #64748b;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
-.lang-btn:hover {
-  background: #3b82f6;
-  color: white;
-}
+/* =====================================
+   MAIN FORM
+===================================== */
 
-/* Individual Language Colors */
-.lang-btn.java {
-  background-color: #8b5cf6;
-}
-.lang-btn.python {
-  background-color: #3b82f6;
-}
-.lang-btn.cpp {
-  background-color: #0ea5e9;
-}
-
-.lang-btn.java:hover,
-.lang-btn.python:hover,
-.lang-btn.cpp:hover {
-  background-color: #2563eb;
-}
-
-/* Form */
 .tracker-form {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px;
+  box-sizing: border-box;
   background: #ffffff;
-  padding: 30px;
-  border-radius: 10px;
+  border-radius: 16px;
   color: #1e293b;
-  max-width: 500px;
-  margin: 40px auto;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
-  transition: box-shadow 0.5s ease;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.10);
+  transition: box-shadow 0.3s ease;
 }
 
 .tracker-form:hover {
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 7px 24px rgba(59, 130, 246, 0.15);
 }
 
+/* Horizontal Layout */
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.tracker-left,
+.tracker-right {
+  min-width: 0;
+}
+
+/* Form Groups */
+
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 9px;
   color: #3b82f6;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .form-group input,
 .form-group select,
 .tracker-form textarea {
   width: 100%;
-  padding: 12px;
-  border-radius: 8px;
+  min-height: 48px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border-radius: 9px;
   border: 1px solid #d1d5db;
   background: #f1f5f9;
   color: #1e293b;
-  transition: border 0.3s ease;
+  font-size: 15px;
+  transition: all 0.25s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .tracker-form textarea:focus {
   outline: none;
-  border: 1px solid #3b82f6;
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
 }
 
-/* Submit Button */
-.submit-btn {
-  padding: 12px 24px;
-  background-color: #3b82f6;
-  color: white;
+/* =====================================
+   LANGUAGE BUTTONS
+===================================== */
+
+.language-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.lang-btn {
+  padding: 13px 23px;
+  font-size: 1rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.5s ease;
+  transition: all 0.25s ease;
+  color: white;
+  background: #64748b;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
-.submit-btn:hover {
+.lang-btn.java {
+  background-color: #8b5cf6;
+}
+
+.lang-btn.python {
+  background-color: #3b82f6;
+}
+
+.lang-btn.cpp {
+  background-color: #0ea5e9;
+}
+
+.lang-btn:hover {
   background-color: #2563eb;
+  transform: translateY(-2px);
 }
 
-/* Table */
-.log-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 40px;
-  background-color: #ffffff;
-  color: #1e293b;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
-  transition: box-shadow 0.4s ease;
-}
-
-.log-table th,
-.log-table td {
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-}
-
-.log-table th {
-  background-color: #e2e8f0;
-  color: #1e293b;
-}
-
-.log-table tr:hover {
-  background-color: #f1f5f9;
-}
-
-/* Responsive */
-@media screen and (max-width: 600px) {
-  .language-buttons {
-    flex-direction: column;
-  }
-
-  .lang-btn {
-    width: 100%;
-    text-align: center;
-  }
-}
-.register-button:hover {
-  background-color: var(--learnix-blue-dark);
-  transform: scale(1.05);
-}
-.login-button:hover {
-  background-color: var(--learnix-blue-dark);
-  transform: scale(1.05);
-}
+/* =====================================
+   DURATION SELECTOR
+===================================== */
 
 .duration-options {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 12px;
 }
 
 .duration-card {
+  min-width: 0;
+  min-height: 105px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  border: 2px solid #ddd;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 17px;
+  border: 2px solid #e2e8f0;
   border-radius: 12px;
-  background: white;
-  color: #222;
+  background: #ffffff;
+  color: #1e293b;
   cursor: pointer;
-  transition: 0.2s ease;
+  text-align: left;
+  transition: all 0.25s ease;
 }
 
 .duration-card strong {
-  font-size: 22px;
+  font-size: 23px;
+  color: #2563eb;
 }
 
 .duration-card span {
+  font-size: 14px;
   font-weight: 600;
 }
 
 .duration-card small {
-  color: #777;
+  color: #64748b;
+  font-size: 12px;
 }
 
 .duration-card:hover {
-  border-color: #6366f1;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
 }
 
 .duration-card.active {
-  border-color: #6366f1;
-  background: #eef2ff;
-  color: #4338ca;
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
+
+/* Custom Duration */
 
 .custom-duration-btn {
-  margin-top: 14px;
-  padding: 11px 16px;
-  border: 1px dashed #6366f1;
-  border-radius: 8px;
-  background: transparent;
-  color: #4f46e5;
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px 18px;
+  border: 1px dashed #3b82f6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
 
+.custom-duration-btn:hover,
 .custom-duration-btn.active {
-  background: #eef2ff;
+  background: #eff6ff;
+  border-style: solid;
 }
 
 .custom-duration-input {
-  margin-top: 15px;
+  margin-top: 18px;
 }
 
 .custom-duration-input input {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   margin-top: 8px;
-  border: 1px solid #ccc;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
 }
 
+.custom-duration-input small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+}
+
 .duration-summary {
-  margin-top: 12px;
+  margin-top: 14px;
+  color: #2563eb;
   font-weight: 600;
+}
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px 20px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(59, 130, 246, 0.20);
 }
 
 .submit-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
-@media (max-width: 480px) {
+/* =====================================
+   TABLE
+===================================== */
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 35px;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+}
+
+.log-table th,
+.log-table td {
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+.log-table th {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.log-table tr:hover {
+  background: #f1f5f9;
+}
+
+/* Other Button Hover */
+
+.register-button:hover,
+.login-button:hover {
+  background-color: var(--learnix-blue-dark);
+  transform: scale(1.05);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+  .tracker-container {
+    padding: 28px 22px;
+  }
+
+  .tracker-form {
+    padding: 25px;
+  }
+
+  .tracker-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .duration-card {
+    padding: 14px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .tracker-container {
+    padding: 20px 13px;
+  }
+
+  .tracker-container h1 {
+    font-size: 1.45rem;
+    margin-bottom: 22px;
+  }
+
+  .tracker-form {
+    padding: 20px 16px;
+    margin: 15px auto;
+    border-radius: 12px;
+  }
+
+  .tracker-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group input,
+  .form-group select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .duration-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .duration-card {
+    min-height: 95px;
+    padding: 13px 10px;
+  }
+
+  .duration-card strong {
+    font-size: 20px;
+  }
+
+  .duration-card span {
+    font-size: 13px;
+  }
+
+  .language-buttons {
+    gap: 10px;
+  }
+
+  .lang-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 13px;
+  }
+
+  .submit-btn {
+    margin-top: 20px;
+    min-height: 50px;
+  }
+}
+
+/* Small Phones */
+
+@media (max-width: 360px) {
+  .tracker-container {
+    padding: 15px 9px;
+  }
+
+  .tracker-form {
+    padding: 16px 12px;
+  }
+
   .duration-options {
     grid-template-columns: 1fr;
+  }
+
+  .tracker-container h1 {
+    font-size: 1.25rem;
   }
 }

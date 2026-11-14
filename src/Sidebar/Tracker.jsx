@@ -105,114 +105,155 @@ const Tracker = () => {
       <Sidebar />
 
       <div className="tracker-container">
-        <h1 className="animated-heading">
-          🧠 Track Your Study Session
-        </h1>
+  <h1 className="animated-heading">
+    🧠 Track Your Study Session
+  </h1>
 
-        <form onSubmit={handleSubmit} className="tracker-form">
+  <form onSubmit={handleSubmit} className="tracker-form">
 
-          <div className="form-group">
-            <label>Programming Language</label>
+    <div className="tracker-grid">
 
-            <select
-              name="programmingLanguage"
-              value={formData.programmingLanguage}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select Language</option>
-              <option value="Java">Java</option>
-              <option value="Python">Python</option>
-              <option value="C++">C++</option>
-            </select>
-          </div>
+      {/* Left Section */}
+      <div className="tracker-left">
 
-          <div className="form-group">
-            <label>Topic</label>
+        <div className="form-group">
+          <label>Programming Language</label>
+          <select
+  name="programmingLanguage"
+  value={formData.programmingLanguage}
+  onChange={handleChange}
+  required
+>
+  <option value="">Select Language</option>
 
-            <input
-              type="text"
-              name="topic"
-              value={formData.topic}
-              onChange={handleChange}
-              placeholder="E.g. Loops, OOP, Arrays"
-              required
-            />
-          </div>
+  <optgroup label="Popular Languages">
+    <option value="C">C</option>
+    <option value="C++">C++</option>
+    <option value="C#">C#</option>
+    <option value="Java">Java</option>
+    <option value="Python">Python</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="TypeScript">TypeScript</option>
+    <option value="PHP">PHP</option>
+    <option value="Ruby">Ruby</option>
+    <option value="Go">Go</option>
+    <option value="Rust">Rust</option>
+    <option value="Swift">Swift</option>
+    <option value="Kotlin">Kotlin</option>
+    <option value="Dart">Dart</option>
+  </optgroup>
 
-          <div className="form-group">
-            <label>Select Session Duration</label>
+  <optgroup label="Web Development">
+    <option value="HTML">HTML</option>
+    <option value="CSS">CSS</option>
+    <option value="SQL">SQL</option>
+    <option value="Node.js">Node.js</option>
+    <option value="React">React</option>
+    <option value="Angular">Angular</option>
+    <option value="Vue.js">Vue.js</option>
+    <option value="Next.js">Next.js</option>
+  </optgroup>
 
-            <div className="duration-options">
-              {durationOptions.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  className={
-                    !customDuration &&
-                    Number(formData.duration) === option.value
-                      ? 'duration-card active'
-                      : 'duration-card'
-                  }
-                  onClick={() => handleDurationSelect(option.value)}
-                >
-                  <strong>{option.value} min</strong>
-                  <span>{option.title}</span>
-                  <small>{option.description}</small>
-                </button>
-              ))}
-            </div>
+  <optgroup label="Other Languages">
+    <option value="R">R</option>
+    <option value="MATLAB">MATLAB</option>
+    <option value="Scala">Scala</option>
+    <option value="Perl">Perl</option>
+    <option value="Lua">Lua</option>
+    <option value="Haskell">Haskell</option>
+    <option value="Elixir">Elixir</option>
+    <option value="Clojure">Clojure</option>
+    <option value="Assembly">Assembly</option>
+    <option value="Objective-C">Objective-C</option>
+    <option value="Shell Scripting">Shell Scripting</option>
+    <option value="PowerShell">PowerShell</option>
+  </optgroup>
 
-            <button
-              type="button"
-              className={
-                customDuration
-                  ? 'custom-duration-btn active'
-                  : 'custom-duration-btn'
-              }
-              onClick={handleCustomDuration}
-            >
-              ✏️ Custom Duration
-            </button>
+  <optgroup label="Other">
+    <option value="Other">Other</option>
+  </optgroup>
+</select>
+        </div>
 
-            {customDuration && (
-              <div className="custom-duration-input">
-                <label>Enter Duration (Minutes)</label>
+        <div className="form-group">
+          <label>Topic</label>
+          <input
+            type="text"
+            name="topic"
+            value={formData.topic}
+            onChange={handleChange}
+            placeholder="E.g. Loops, OOP, Arrays"
+            required
+          />
+        </div>
 
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  placeholder="Enter minutes e.g. 90"
-                  value={formData.duration}
-                  onChange={handleChange}
-                  name="duration"
-                  required
-                />
+      </div>
 
-                <small>
-                  Your session will be {formData.duration || 0} minutes long.
-                </small>
-              </div>
-            )}
+      {/* Right Section */}
+      <div className="tracker-right">
 
-            {!customDuration && (
-              <p className="duration-summary">
-                Selected Duration: {formData.duration} minutes
-              </p>
-            )}
+        <div className="form-group">
+          <label>Select Session Duration</label>
+
+          <div className="duration-options">
+            {durationOptions.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={
+                  !customDuration &&
+                  Number(formData.duration) === option.value
+                    ? "duration-card active"
+                    : "duration-card"
+                }
+                onClick={() => handleDurationSelect(option.value)}
+              >
+                <strong>{option.value} min</strong>
+                <span>{option.title}</span>
+              </button>
+            ))}
           </div>
 
           <button
-            type="submit"
-            className="submit-btn"
-            disabled={loading}
+            type="button"
+            className="custom-duration-btn"
+            onClick={handleCustomDuration}
           >
-            {loading ? 'Saving Session...' : '💾 Save Session'}
+            ✏️ Custom Duration
           </button>
 
-        </form>
+          {customDuration && (
+            <div className="custom-duration-input">
+              <label>Enter Duration (Minutes)</label>
+              <input
+                type="number"
+                min="1"
+                step="1"
+                name="duration"
+                value={formData.duration}
+                onChange={handleChange}
+                placeholder="Enter minutes"
+                required
+              />
+            </div>
+          )}
+
+        </div>
+
       </div>
+
+    </div>
+
+    <button
+      type="submit"
+      className="submit-btn"
+      disabled={loading}
+    >
+      {loading ? "Saving Session..." : "💾 Save Session"}
+    </button>
+
+  </form>
+</div>
     </div>
   );
 };

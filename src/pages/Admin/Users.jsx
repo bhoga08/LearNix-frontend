@@ -21,45 +21,55 @@ const Users = () => {
   const [loading, setLoading] = useState(true);
 
   const fetchUsers = async () => {
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const res = await axios.get(
-        "https://my-project-nsjg.onrender.com/api/admin/users"
-      );
+    const res = await axios.get(
+      "https://my-project-nsjg.onrender.com/api/admin/users",
+      {
+        withCredentials: true
+      }
+    );
 
-      setUsers(res.data.users || []);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    console.log("Users API response:", res.data);
+    setUsers(res.data.users || []);
+
+  } catch (error) {
+    console.log("Fetch Users Error:", error.response?.status);
+    console.log("Error Details:", error.response?.data);
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchUsers();
   }, []);
 
   const deleteUser = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this user?"
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this user?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    await axios.delete(
+      `https://my-project-nsjg.onrender.com/api/admin/users/${id}`,
+      {
+        withCredentials: true
+      }
     );
 
-    if (!confirmDelete) return;
+    setUsers((prevUsers) =>
+      prevUsers.filter((user) => user._id !== id)
+    );
 
-    try {
-      await axios.delete(
-        `https://my-project-nsjg.onrender.com/api/admin/users/${id}`
-      );
-
-      setUsers((prevUsers) =>
-        prevUsers.filter((user) => user._id !== id)
-      );
-    } catch (error) {
-      console.log(error);
-      alert("Unable to delete user");
-    }
-  };
+  } catch (error) {
+    console.log("Delete Error:", error.response?.data);
+    alert(error.response?.data?.message || "Unable to delete user");
+  }
+};
 
   const filteredUsers = users.filter((user) => {
     const username = (user.username || "").toLowerCase();
