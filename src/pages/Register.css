@@ -119,3 +119,110 @@
   }
 }
   
+/* POPUP OVERLAY */
+.register-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: popupFade 0.3s ease;
+}
+
+/* POPUP CARD */
+.register-popup {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: popupScale 0.35s ease;
+}
+
+/* ICON */
+.popup-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: 700;
+}
+
+.register-popup.success .popup-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.register-popup.error .popup-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* TEXT */
+.register-popup h2 {
+  font-size: 23px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.register-popup p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.register-popup span {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ERROR BUTTON */
+.register-popup button {
+  padding: 11px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes popupFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .register-popup {
+    padding: 30px 20px;
+  }
+}
