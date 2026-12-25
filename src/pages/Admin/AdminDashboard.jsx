@@ -28,7 +28,7 @@ const AdminDashboard = () => {
 
       const res = await axios.get(
         "https://my-project-nsjg.onrender.com/api/admin/dashboard",
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       setStats((prev) => ({ ...prev, ...res.data }));
@@ -36,7 +36,7 @@ const AdminDashboard = () => {
       console.error("Dashboard error:", err);
       setError(
         err.response?.data?.message ||
-        "Unable to load dashboard data. Please try again."
+          "Unable to load dashboard data. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -96,7 +96,6 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-layout">
-
       {/* Mobile Overlay */}
       <div
         className={`sidebar-overlay ${sidebarOpen ? "show" : ""}`}
@@ -113,12 +112,9 @@ const AdminDashboard = () => {
 
       {/* Main Content */}
       <main className="admin-dashboard">
-
         <AdminNavbar
-          onMenuClick={() => setSidebarOpen((prev) => !prev)}
-          onRefresh={fetchDashboard}
-          onLogout={handleLogout}
-          loading={loading}
+          toggleSidebar={() => setSidebarOpen((prev) => !prev)}
+          isOpen={sidebarOpen}
         />
 
         {/* Page Heading */}
@@ -136,7 +132,9 @@ const AdminDashboard = () => {
             onClick={fetchDashboard}
             disabled={loading}
           >
-            <span className={loading ? "refresh-icon spinning" : "refresh-icon"}>
+            <span
+              className={loading ? "refresh-icon spinning" : "refresh-icon"}
+            >
               ↻
             </span>
             {loading ? "Loading..." : "Refresh"}
@@ -153,12 +151,8 @@ const AdminDashboard = () => {
 
         {/* Statistics */}
         <section className="stats-container">
-
           {statCards.map((card) => (
-            <article
-              className={`stat-card ${card.color}`}
-              key={card.title}
-            >
+            <article className={`stat-card ${card.color}`} key={card.title}>
               <div className="stat-top">
                 <div>
                   <h2>{card.title}</h2>
@@ -182,7 +176,6 @@ const AdminDashboard = () => {
               </div>
             </article>
           ))}
-
         </section>
 
         {/* Bottom Information */}
@@ -197,7 +190,6 @@ const AdminDashboard = () => {
             Dashboard
           </span>
         </section>
-
       </main>
     </div>
   );

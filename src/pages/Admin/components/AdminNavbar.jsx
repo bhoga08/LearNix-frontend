@@ -16,8 +16,10 @@ const AdminNavbar = ({ toggleSidebar, isOpen }) => {
     <header className="admin-navbar">
 
       <button
+        type="button"
         className="hamburger"
         onClick={toggleSidebar}
+        aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
       >
         {isOpen ? <FiX /> : <FiMenu />}
       </button>
@@ -32,11 +34,11 @@ const AdminNavbar = ({ toggleSidebar, isOpen }) => {
 
       <div className="navbar-right">
 
-        <button className="icon-btn">
+        <button type="button" className="icon-btn">
           <FiMoon />
         </button>
 
-        <button className="icon-btn">
+        <button type="button" className="icon-btn">
           <FiBell />
         </button>
 
