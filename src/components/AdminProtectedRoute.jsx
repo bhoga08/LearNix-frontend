@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
+import Loader from "./Loader";
 
 const AdminProtectedRoute = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -31,9 +33,15 @@ const AdminProtectedRoute = ({ children }) => {
     checkAdmin();
   }, []);
 
-  if (loading) return <h2>Loading...</h2>;
+  if (loading) {
+    return <Loader message="Verifying admin access..." />;
+  }
 
-  return isAdmin ? children : <Navigate to="/app-home" replace />;
+  return isAdmin ? (
+    children
+  ) : (
+    <Navigate to="/app-home" replace />
+  );
 };
 
 export default AdminProtectedRoute;

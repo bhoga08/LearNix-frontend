@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
+import Loader from "./Loader";
 
 const ProtectedRoute = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -27,10 +29,15 @@ const ProtectedRoute = ({ children }) => {
     checkAuth();
   }, []);
 
-  if (loading) return <h2>Loading...</h2>;
+  if (loading) {
+    return <Loader message="Verifying your account..." />;
+  }
 
-  return authenticated ? children : <Navigate to="/login" replace />;
+  return authenticated ? (
+    children
+  ) : (
+    <Navigate to="/login" replace />
+  );
 };
 
 export default ProtectedRoute;
-
