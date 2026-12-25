@@ -127,3 +127,29 @@
     gap: 8px;
   }
 }
+.hamburger {
+  display: none;
+  border: none;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 23px;
+  padding: 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1200;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-navbar {
+    position: relative;
+    z-index: 100;
+  }
+}
