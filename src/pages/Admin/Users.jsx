@@ -1,98 +1,129 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+
 import {
   FiUsers,
   FiSearch,
   FiTrash2,
   FiUser,
   FiPhone,
-  FiRefreshCw
+  FiRefreshCw,
+  FiAlertCircle,
+  FiX,
+  FiHash
 } from "react-icons/fi";
 
 import "./Users.css";
 import AdminSidebar from "./components/AdminSidebar";
 import AdminNavbar from "./components/AdminNavbar";
 
+const API_URL = "https://my-project-nsjg.onrender.com/api/admin/users";
+
 const Users = () => {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
+  // Fetch users
   const fetchUsers = async () => {
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
+      setError("");
 
-    const res = await axios.get(
-      "https://my-project-nsjg.onrender.com/api/admin/users",
-      {
+      const res = await axios.get(API_URL, {
         withCredentials: true
-      }
-    );
+      });
 
-    console.log("Users API response:", res.data);
-    setUsers(res.data.users || []);
+      setUsers(Array.isArray(res.data.users) ? res.data.users : []);
 
-  } catch (error) {
-    console.log("Fetch Users Error:", error.response?.status);
-    console.log("Error Details:", error.response?.data);
-  } finally {
-    setLoading(false);
-  }
-};
+    } catch (err) {
+      console.error("Fetch Users Error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        "Unable to load users. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetchUsers();
   }, []);
 
+  // Search users
+  const filteredUsers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return users;
+
+    return users.filter((user) => {
+      const username = (user.username || "").toLowerCase();
+      const mobile = String(user.mobileNumber || "");
+      const userId = String(user._id || "").toLowerCase();
+
+      return (
+        username.includes(query) ||
+        mobile.toLowerCase().includes(query) ||
+        userId.includes(query)
+      );
+    });
+  }, [users, search]);
+
+  // Delete user
   const deleteUser = async (id) => {
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this user?"
-  );
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this user? This action cannot be undone."
+    );
 
-  if (!confirmDelete) return;
+    if (!confirmDelete) return;
 
-  try {
-    await axios.delete(
-      `https://my-project-nsjg.onrender.com/api/admin/users/${id}`,
-      {
+    try {
+      setDeletingId(id);
+
+      await axios.delete(`${API_URL}/${id}`, {
         withCredentials: true
-      }
-    );
+      });
 
-    setUsers((prevUsers) =>
-      prevUsers.filter((user) => user._id !== id)
-    );
+      setUsers((prevUsers) =>
+        prevUsers.filter((user) => user._id !== id)
+      );
 
-  } catch (error) {
-    console.log("Delete Error:", error.response?.data);
-    alert(error.response?.data?.message || "Unable to delete user");
-  }
-};
+    } catch (err) {
+      console.error("Delete User Error:", err);
 
-  const filteredUsers = users.filter((user) => {
-    const username = (user.username || "").toLowerCase();
-    const mobile = String(user.mobileNumber || "");
+      window.alert(
+        err.response?.data?.message || "Unable to delete user."
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
-    return (
-      username.includes(search.toLowerCase()) ||
-      mobile.includes(search)
-    );
-  });
+  const clearSearch = () => {
+    setSearch("");
+  };
 
   return (
     <div className="admin-layout">
 
+      {/* Sidebar */}
       <AdminSidebar
         isOpen={isOpen}
         closeSidebar={() => setIsOpen(false)}
       />
 
-      <div className="admin-dashboard">
+      {/* Main Content */}
+      <main className="users-dashboard">
 
+        {/* Navbar */}
         <AdminNavbar
-          toggleSidebar={() => setIsOpen(!isOpen)}
+          toggleSidebar={() => setIsOpen((prev) => !prev)}
           isOpen={isOpen}
         />
 
@@ -101,146 +132,319 @@ const Users = () => {
           {/* Page Heading */}
           <div className="users-heading">
             <div>
+              <span className="users-eyebrow">
+                ADMINISTRATION / USERS
+              </span>
+
               <h1>Users Management</h1>
-              <p>Manage and monitor all registered users.</p>
+
+              <p>
+                Manage, monitor and organize all registered users.
+              </p>
             </div>
 
-            <button className="refresh-btn" onClick={fetchUsers}>
-              <FiRefreshCw />
-              Refresh
+            <button
+              className="refresh-btn"
+              onClick={fetchUsers}
+              disabled={loading}
+            >
+              <FiRefreshCw className={loading ? "refresh-spinning" : ""} />
+              <span>{loading ? "Refreshing..." : "Refresh"}</span>
             </button>
           </div>
 
-          {/* Stats */}
+          {/* Statistics */}
           <div className="users-stats">
 
             <div className="users-stat-card">
-              <div className="users-stat-icon">
-                <FiUsers />
+              <div className="users-stat-top">
+                <div className="users-stat-icon blue-icon">
+                  <FiUsers />
+                </div>
+
+                <span className="stat-label">TOTAL USERS</span>
               </div>
 
-              <div>
-                <p>Total Registered Users</p>
-                <h2>{users.length}</h2>
-                <span>All registered accounts</span>
-              </div>
+              <h2>{users.length}</h2>
+
+              <p>All registered accounts</p>
             </div>
 
             <div className="users-stat-card">
-              <div className="users-stat-icon green-icon">
-                <FiUser />
+              <div className="users-stat-top">
+                <div className="users-stat-icon green-icon">
+                  <FiUser />
+                </div>
+
+                <span className="stat-label">SHOWING USERS</span>
               </div>
 
-              <div>
-                <p>Showing Users</p>
-                <h2>{filteredUsers.length}</h2>
-                <span>Based on current search</span>
+              <h2>{filteredUsers.length}</h2>
+
+              <p>
+                {search ? "Matching search results" : "Currently displayed users"}
+              </p>
+            </div>
+
+            <div className="users-stat-card">
+              <div className="users-stat-top">
+                <div className="users-stat-icon purple-icon">
+                  <FiSearch />
+                </div>
+
+                <span className="stat-label">SEARCH STATUS</span>
               </div>
+
+              <h2>{search ? "Active" : "All"}</h2>
+
+              <p>{search ? "Search filter applied" : "No active filters"}</p>
             </div>
 
           </div>
 
-          {/* Users Table Section */}
-          <div className="users-table-container">
+          {/* Users Table Card */}
+          <section className="users-table-container">
 
             <div className="table-header">
               <div>
-                <h2>All Users</h2>
-                <p>Complete list of registered users</p>
+                <div className="table-title-row">
+                  <h2>All Users</h2>
+
+                  <span className="users-count-badge">
+                    {filteredUsers.length}
+                  </span>
+                </div>
+
+                <p>View and manage registered accounts</p>
               </div>
 
               <div className="users-search">
                 <FiSearch />
+
                 <input
                   type="text"
-                  placeholder="Search username or mobile..."
+                  placeholder="Search name, mobile or ID..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
+
+                {search && (
+                  <button
+                    type="button"
+                    className="clear-search"
+                    onClick={clearSearch}
+                    aria-label="Clear search"
+                  >
+                    <FiX />
+                  </button>
+                )}
               </div>
             </div>
 
-            <div className="users-table-wrapper">
-              <table className="users-table">
+            {/* Error State */}
+            {error && (
+              <div className="users-error">
+                <FiAlertCircle />
 
-                <thead>
-                  <tr>
-                    <th>USER</th>
-                    <th>MOBILE NUMBER</th>
-                    <th>USER ID</th>
-                    <th>ACTION</th>
-                  </tr>
-                </thead>
+                <div>
+                  <strong>Something went wrong</strong>
+                  <p>{error}</p>
+                </div>
 
-                <tbody>
-                  {loading ? (
+                <button onClick={fetchUsers}>
+                  Try Again
+                </button>
+              </div>
+            )}
+
+            {/* Desktop Table */}
+            {!error && (
+              <div className="users-table-wrapper">
+
+                <table className="users-table">
+
+                  <thead>
                     <tr>
-                      <td colSpan="4" className="empty-users">
-                        Loading users...
-                      </td>
+                      <th>USER</th>
+                      <th>MOBILE NUMBER</th>
+                      <th>USER ID</th>
+                      <th>ACTION</th>
                     </tr>
-                  ) : filteredUsers.length > 0 ? (
-                    filteredUsers.map((user) => (
-                      <tr key={user._id}>
+                  </thead>
 
-                        <td>
-                          <div className="user-info">
-                            <div className="user-avatar">
-                              <FiUser />
-                            </div>
+                  <tbody>
 
-                            <div>
-                              <strong>{user.username}</strong>
-                              <small>Registered User</small>
-                            </div>
-                          </div>
+                    {loading ? (
+                      <tr>
+                        <td colSpan="4" className="empty-users">
+                          <div className="users-loader"></div>
+                          Loading users...
                         </td>
-
-                        <td>
-                          <div className="mobile-info">
-                            <FiPhone />
-                            {user.mobileNumber || "Not available"}
-                          </div>
-                        </td>
-
-                        <td>
-                          <span className="user-id">
-                            {user._id.slice(-8)}
-                          </span>
-                        </td>
-
-                        <td>
-                          <button
-                            className="delete-user"
-                            onClick={() => deleteUser(user._id)}
-                          >
-                            <FiTrash2 />
-                            Delete
-                          </button>
-                        </td>
-
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="4" className="empty-users">
-                        No users found!
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
+                    ) : filteredUsers.length > 0 ? (
 
-              </table>
-            </div>
+                      filteredUsers.map((user) => (
+                        <tr key={user._id}>
 
+                          <td>
+                            <div className="user-info">
+                              <div className="user-avatar">
+                                <FiUser />
+                              </div>
+
+                              <div className="user-details">
+                                <strong>
+                                  {user.username || "Unknown User"}
+                                </strong>
+
+                                <small>Registered User</small>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td>
+                            <div className="mobile-info">
+                              <FiPhone />
+                              {user.mobileNumber || "Not available"}
+                            </div>
+                          </td>
+
+                          <td>
+                            <span className="user-id">
+                              {user._id?.slice(-8) || "N/A"}
+                            </span>
+                          </td>
+
+                          <td>
+                            <button
+                              className="delete-user"
+                              onClick={() => deleteUser(user._id)}
+                              disabled={deletingId === user._id}
+                            >
+                              <FiTrash2 />
+
+                              {deletingId === user._id
+                                ? "Deleting..."
+                                : "Delete"}
+                            </button>
+                          </td>
+
+                        </tr>
+                      ))
+
+                    ) : (
+                      <tr>
+                        <td colSpan="4" className="empty-users">
+                          <FiUsers />
+                          <strong>No users found</strong>
+                          <span>Try changing your search keyword.</span>
+                        </td>
+                      </tr>
+                    )}
+
+                  </tbody>
+                </table>
+
+              </div>
+            )}
+
+            {/* Mobile User Cards */}
+            {!error && (
+              <div className="mobile-users-list">
+
+                {loading ? (
+                  <div className="mobile-empty-state">
+                    <div className="users-loader"></div>
+                    <p>Loading users...</p>
+                  </div>
+                ) : filteredUsers.length > 0 ? (
+
+                  filteredUsers.map((user) => (
+                    <div className="mobile-user-card" key={user._id}>
+
+                      <div className="mobile-user-top">
+
+                        <div className="user-info">
+                          <div className="user-avatar">
+                            <FiUser />
+                          </div>
+
+                          <div className="user-details">
+                            <strong>
+                              {user.username || "Unknown User"}
+                            </strong>
+                            <small>Registered User</small>
+                          </div>
+                        </div>
+
+                        <span className="mobile-user-status">
+                          Registered
+                        </span>
+
+                      </div>
+
+                      <div className="mobile-user-meta">
+
+                        <div>
+                          <FiPhone />
+                          <span>
+                            {user.mobileNumber || "Not available"}
+                          </span>
+                        </div>
+
+                        <div>
+                          <FiHash />
+                          <span>
+                            {user._id?.slice(-8) || "N/A"}
+                          </span>
+                        </div>
+
+                      </div>
+
+                      <button
+                        className="delete-user mobile-delete"
+                        onClick={() => deleteUser(user._id)}
+                        disabled={deletingId === user._id}
+                      >
+                        <FiTrash2 />
+
+                        {deletingId === user._id
+                          ? "Deleting..."
+                          : "Delete User"}
+                      </button>
+
+                    </div>
+                  ))
+
+                ) : (
+                  <div className="mobile-empty-state">
+                    <FiUsers />
+                    <strong>No users found</strong>
+                    <p>Try changing your search keyword.</p>
+                  </div>
+                )}
+
+              </div>
+            )}
+
+            {/* Footer */}
             <div className="table-footer">
-              Showing {filteredUsers.length} of {users.length} users
+              <span>
+                Showing <strong>{filteredUsers.length}</strong> of{" "}
+                <strong>{users.length}</strong> users
+              </span>
+
+              {search && (
+                <button onClick={clearSearch}>
+                  Clear filters
+                </button>
+              )}
             </div>
 
-          </div>
+          </section>
 
         </div>
-      </div>
+      </main>
     </div>
   );
 };

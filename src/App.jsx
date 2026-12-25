@@ -17,6 +17,7 @@ import Users from "./pages/Admin/Users";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
 import AdminSessions from "./pages/Admin/AdminSessions";
+import AdminGoals from ".//pages/Admin/AdminGoals";
 function App() {
   return (
     <Router>
@@ -25,14 +26,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/contact" element={<Contact />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}/>
         <Route
           path="/tracker"
           element={
@@ -76,16 +70,23 @@ function App() {
         />{" "}
         <Route path="/python-tracker" element={<PythonTracker />} />
         <Route path="/logout" element={<Logout />} />
-        <Route path="/c++tracker" element={<cpptracker />} />
+        <Route path="/c++tracker" element={<Cpptracker />} />
         <Route path="/admin/sessions" element={<AdminSessions />} />
-        <Route
+<Route
+  path="/admin/goals"
+  element={
+    <AdminProtectedRoute>
+      <AdminGoals />
+    </AdminProtectedRoute>
+  }
+/>        <Route
           path="/admin/users"
           element={
             <AdminProtectedRoute>
               <Users />
+              
             </AdminProtectedRoute>
           }
-          
         />{" "}
       </Routes>
     </Router>
