@@ -1,6 +1,6 @@
+import React, { useEffect } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 
-import React from "react";
-import { NavLink } from "react-router-dom";
 import {
   FiHome,
   FiUsers,
@@ -8,64 +8,131 @@ import {
   FiTarget,
   FiBarChart2,
   FiSettings,
-  FiLogOut
+  FiLogOut,
+  FiX,
 } from "react-icons/fi";
 
 import "./AdminSidebar.css";
 
-const AdminSidebar = ({ isOpen, closeSidebar }) => {
+const AdminSidebar = ({
+  isOpen,
+  closeSidebar,
+  onLogout,
+}) => {
+  const navigate = useNavigate();
+
+  // Close sidebar using Escape key
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        closeSidebar?.();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [closeSidebar]);
+
+  const menuItems = [
+    { name: "Dashboard", path: "/admin", icon: <FiHome />, end: true },
+    { name: "Users", path: "/admin/users", icon: <FiUsers /> },
+    { name: "Sessions", path: "/admin/sessions", icon: <FiBook /> },
+    { name: "Goals", path: "/admin/goals", icon: <FiTarget /> },
+    { name: "Analytics", path: "/admin/analytics", icon: <FiBarChart2 /> },
+    { name: "Settings", path: "/admin/settings", icon: <FiSettings /> },
+  ];
+
+  const handleLogout = () => {
+    closeSidebar?.();
+
+    if (onLogout) {
+      onLogout();
+    } else {
+      navigate("/", { replace: true });
+    }
+  };
+
   return (
     <>
-      {isOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={closeSidebar}
-        />
-      )}
+      {/* Overlay */}
+      <div
+        className={`sidebar-overlay ${isOpen ? "show" : ""}`}
+        onClick={closeSidebar}
+        aria-hidden="true"
+      />
 
-      <aside className={`admin-sidebar ${isOpen ? "open" : ""}`}>
+      {/* Sidebar */}
+      <aside
+        className={`admin-sidebar ${isOpen ? "open" : ""}`}
+        aria-label="Admin navigation"
+      >
 
-        <div className="logo">
-          <h2>Learnix</h2>
-          <p>Admin Panel</p>
+        {/* Logo */}
+        <div className="sidebar-logo">
+
+          <div className="logo-icon">L</div>
+
+          <div className="logo-content">
+            <h2>Learnix</h2>
+            <p>ADMIN PANEL</p>
+          </div>
+
+          <button
+            className="sidebar-close-btn"
+            onClick={closeSidebar}
+            aria-label="Close sidebar"
+          >
+            <FiX />
+          </button>
+
         </div>
 
-        <nav>
-          <NavLink to="/admin" end className="admin-link" onClick={closeSidebar}>
-            <FiHome />
-            <span>Dashboard</span>
-          </NavLink>
+        {/* Navigation */}
+        <div className="sidebar-navigation">
 
-          <NavLink to="/admin/users" className="admin-link" onClick={closeSidebar}>
-            <FiUsers />
-            <span>Users</span>
-          </NavLink>
+          <p className="sidebar-heading">MAIN MENU</p>
 
-          <NavLink to="/admin/sessions" className="admin-link" onClick={closeSidebar}>
-            <FiBook />
-            <span>Sessions</span>
-          </NavLink>
+          <nav>
+            {menuItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.path}
+                end={item.end}
+                className={({ isActive }) =>
+                  `admin-link ${isActive ? "active" : ""}`
+                }
+                onClick={closeSidebar}
+              >
+                <span className="sidebar-icon">{item.icon}</span>
+                <span>{item.name}</span>
+              </NavLink>
+            ))}
+          </nav>
 
-          <NavLink to="/admin/goals" className="admin-link" onClick={closeSidebar}>
-            <FiTarget />
-            <span>Goals</span>
-          </NavLink>
+        </div>
 
-          <NavLink to="/admin/analytics" className="admin-link" onClick={closeSidebar}>
-            <FiBarChart2 />
-            <span>Analytics</span>
-          </NavLink>
+        {/* Bottom Section */}
+        <div className="sidebar-bottom">
 
-          <NavLink to="/admin/settings" className="admin-link" onClick={closeSidebar}>
-            <FiSettings />
-            <span>Settings</span>
-          </NavLink>
-        </nav>
+          <div className="sidebar-help">
+            <h4>Learnix Admin</h4>
+            <p>Manage your platform efficiently.</p>
+          </div>
 
-        <NavLink to="/" className="admin-link logout" onClick={closeSidebar}>
-          <FiLogOut />
-          <span>Logout</span>
-        </NavLink>
+          <button
+            className="admin-link logout"
+            onClick={handleLogout}
+          >
+            <span className="sidebar-icon">
+              <FiLogOut />
+            </span>
+            <span>Logout</span>
+          </button>
+
+        </div>
 
       </aside>
     </>

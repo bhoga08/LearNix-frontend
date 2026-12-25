@@ -186,3 +186,210 @@
     grid-template-columns: 1fr;
   }
 }
+```css
+/* ================================
+   ADMIN DASHBOARD
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f8fafc;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Main Dashboard */
+
+.admin-dashboard {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 35px;
+  margin-left: 250px;
+  transition: all 0.3s ease;
+}
+
+/* Dashboard Heading */
+
+.admin-dashboard h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 30px 0 28px;
+  letter-spacing: -0.7px;
+}
+
+/* ================================
+   STATS CONTAINER
+================================ */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+/* Individual Stat Card */
+
+.stat-card {
+  position: relative;
+  background: #ffffff;
+  padding: 26px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+/* Hover Effect */
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+/* Card Heading */
+
+.stat-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/* Card Number */
+
+.stat-card p {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 18px 0 0;
+  letter-spacing: -1px;
+}
+
+/* Different Card Accent */
+
+.stat-card:nth-child(1) {
+  border-top: 3px solid #3b82f6;
+}
+
+.stat-card:nth-child(2) {
+  border-top: 3px solid #8b5cf6;
+}
+
+.stat-card:nth-child(3) {
+  border-top: 3px solid #10b981;
+}
+
+.stat-card:nth-child(4) {
+  border-top: 3px solid #f59e0b;
+}
+
+/* ================================
+   LARGE LAPTOP
+================================ */
+
+@media (max-width: 1200px) {
+  .admin-dashboard {
+    padding: 25px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    margin-left: 0;
+    padding: 22px 18px;
+    width: 100%;
+  }
+
+  .admin-dashboard h1 {
+    font-size: 24px;
+    margin: 25px 0 22px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 20px 18px;
+    min-height: 125px;
+  }
+
+  .stat-card h2 {
+    font-size: 13px;
+  }
+
+  .stat-card p {
+    font-size: 29px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 18px 14px;
+  }
+
+  .admin-dashboard h1 {
+    font-size: 22px;
+    margin: 22px 0;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 18px 14px;
+    min-height: 115px;
+    border-radius: 11px;
+  }
+
+  .stat-card h2 {
+    font-size: 12px;
+  }
+
+  .stat-card p {
+    font-size: 26px;
+    margin-top: 14px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 350px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 105px;
+  }
+}
+```
